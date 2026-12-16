@@ -1,0 +1,8 @@
+{
+  "name": "api-teste-render",
+  "version": "1.0.0",
+  "description": "API nativa de tarefas para aprender, hospedada no Render gratuito",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
