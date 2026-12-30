@@ -30,7 +30,7 @@ const servidor = http.createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname === "/") {
     return enviarJson(res, 200, {
       mensagem: "API do Ailton funcionando",
-      rotas: ["GET /api/status", "GET /api/tarefas", "POST /api/tarefas", "DELETE /api/tarefas/:id"],
+      rotas: ["GET /api/status", "GET /api/tarefas", "POST /api/tarefas", "DELETE /api/tarefas/:id", "PUT /api/tarefas/:id"],
     });
   }
 
@@ -61,6 +61,21 @@ const servidor = http.createServer(async (req, res) => {
       return enviarJson(res, 404, { erro: "Tarefa nao encontrada" });
     }
     return enviarJson(res, 200, { apagada: id });
+  }
+
+  const editar = url.pathname.match(/^\/api\/tarefas\/(\d+)$/);
+  if (req.method === "PUT" && editar) {
+    const id = Number(editar[1]);
+    const tarefa = tarefas.find((t) => t.id === id);
+    if (!tarefa) {
+      return enviarJson(res, 404, { erro: "Tarefa nao encontrada" });
+    }
+    const dados = await lerCorpo(req);
+    if (!dados.titulo) {
+      return enviarJson(res, 400, { erro: "Envie um titulo para a tarefa" });
+    }
+    tarefa.titulo = dados.titulo;
+    return enviarJson(res, 200, tarefa);
   }
 
   return enviarJson(res, 404, { erro: "Rota nao encontrada" });
